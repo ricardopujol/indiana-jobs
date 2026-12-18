@@ -1,0 +1,24 @@
+[
+  {
+    "id": "b1f0c0de-0000-4000-8000-000000000001",
+    "text": "Audio Designer (Wwise)",
+    "categories": {"commitment": "Full-time", "location": "Vancouver, Canada", "team": "Audio"},
+    "workplaceType": "hybrid",
+    "createdAt": 1793890800000,
+    "hostedUrl": "https://jobs.lever.co/kabam/b1f0c0de-0000-4000-8000-000000000001",
+    "description": "<div>You will build sound for our games in Wwise.</div>",
+    "descriptionPlain": "You will build sound for our games in Wwise.",
+    "lists": [{"text": "Requirements", "content": "<li>3+ years of game audio</li><li>Unity</li>"}],
+    "additional": "<div>Hybrid in Vancouver.</div>",
+    "additionalPlain": "Hybrid in Vancouver."
+  },
+  {
+    "id": "b1f0c0de-0000-4000-8000-000000000002",
+    "text": "Senior Producer",
+    "categories": {"commitment": "Full-time", "location": "Remote", "team": "Production"},
+    "workplaceType": "remote",
+    "createdAt": 1788220800000,
+    "hostedUrl": "https://jobs.lever.co/kabam/b1f0c0de-0000-4000-8000-000000000002",
+    "descriptionPlain": "Ship games."
+  }
+]

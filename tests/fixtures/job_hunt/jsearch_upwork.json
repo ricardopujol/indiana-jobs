@@ -1,0 +1,19 @@
+{
+  "status": "OK",
+  "request_id": "fixture",
+  "data": [
+    {
+      "job_id": "up-1",
+      "employer_name": "Indie Co",
+      "job_title": "Game Sound Designer",
+      "job_apply_link": "https://www.upwork.com/freelance-jobs/apply/Game-Sound-Designer_~01abc/",
+      "job_google_link": "https://www.google.com/search?q=upwork",
+      "job_description": "We are a small indie team making a horror game and need a sound designer for creature SFX and ambience, implemented with Wwise. Budget: $25-$35/hr. Remote, long term, about 10 hours a week.",
+      "job_is_remote": true,
+      "job_city": null,
+      "job_state": null,
+      "job_country": "US",
+      "job_posted_at_datetime_utc": "2026-11-06T14:00:00.000Z"
+    }
+  ]
+}

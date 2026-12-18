@@ -1,0 +1,26 @@
+[Unit]
+Description=Job hunt: private dashboard (SSH tunnel only, port 8090 on 127.0.0.1)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+Environment=HOME=/root
+# The lock file hunt.sh flocks. Only this one file goes into the container, never the whole /run/lock.
+ExecStartPre=/usr/bin/touch /run/lock/job-hunt.lock
+ExecStartPre=-/usr/bin/docker rm -f job-hunt-dashboard
+ExecStart=/usr/bin/docker run --rm --init --name job-hunt-dashboard --memory 768m --cpus 1 \
+  -p 127.0.0.1:8090:8090 \
+  -v /etc/job-hunt/job-hunt.env:/app/.env:ro \
+  -v /var/lib/job-hunt/vault:/vault \
+  -v /var/lib/job-hunt/state:/app/state \
+  -v /run/lock/job-hunt.lock:/job-hunt.lock \
+  -e JOB_HUNT_VAULT_ROOT=/vault \
+  -e JOB_HUNT_LOCK=/job-hunt.lock \
+  job-hunt:latest python -m src.cli hunt dashboard --host 0.0.0.0 --port 8090
+ExecStop=/usr/bin/docker stop -t 10 job-hunt-dashboard
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

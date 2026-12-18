@@ -1,0 +1,21 @@
+# MADE-UP EXAMPLE (persona Jamie Rivera). Copy it to config.local.yaml (gitignored) and fill in your own values.
+# config.local.yaml is laid over config.yaml key by key: put here only what is yours (paths, your own pages).
+
+paths:
+  # Absolute paths are fine, for example into a notes vault.
+  master_cv: "../my-vault/CV Source/master_cv.json"
+  supplemental_experience: "../my-vault/CV Source/supplemental_experience.json"
+
+rendering:
+  # Music jobs: these links go just before the Portfolio link, in this order.
+  music_links:
+    "Music": "https://jamie-rivera.example.com/music"
+    "Music Reel": "https://video.example.com/jamie-rivera"
+  # ai_ml jobs: an "AI Portfolio" link at the end of the contact bar.
+  ai_portfolio_url: "https://jamie-rivera.example.com/ai-audio"
+
+content_policy:
+  ai_automation_jobs:
+    # After the project names on the "More projects" line of an automation CV.
+    more_projects_links:
+      "Tools & projects": "https://jamie-rivera.example.com/tools"

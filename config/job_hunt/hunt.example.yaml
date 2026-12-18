@@ -1,0 +1,342 @@
+# Job hunt engine settings: a MADE-UP EXAMPLE (persona Jamie Rivera).
+# Copy it to config/job_hunt/hunt.yaml (gitignored) and fill in your own values; the engine reads hunt.yaml.
+# Copy brief.example.md and studios.example.yaml too, and point brief_file and studios_file at your copies.
+# Relative paths resolve against the repo root, except the vault entries,
+# which resolve against vault.root.
+
+paths:
+  # SQLite store: postings, status, scores, drafts, labels, spend ledger. Gitignored (state/).
+  db: "state/job_hunt/hunt.db"
+
+vault:
+  # The vault checkout the engine reads CV data from and writes notes and drafts into.
+  # On the VPS this is the vault's git clone; JOB_HUNT_VAULT_ROOT there overrides root.
+  root: "../my-vault"
+  master_cv: "CV Source/master_cv.json"
+  supplemental_experience: "CV Source/supplemental_experience.json"
+  notes_dir: "Job Hunt"
+  drafts_dir: "Job Hunt/CV drafts"
+
+studios_file: "config/job_hunt/studios.example.yaml"
+
+recency_days: 30         # dated postings older than this are dropped (undated ones are kept with a ⚠)
+expire_after_days: 30    # a 'new' posting this old becomes 'expired'
+rerender_days: 7         # notes from the last N days are read for ticks and re-rendered
+# Anthropic's Greenhouse board and OpenAI's Ashby board (with descriptions) are over
+# 5 MB each (first VPS run, 2026-11-07); a larger answer counts as a source failure.
+max_response_bytes: 25000000
+
+# The note links these (vault rule: >= 3 tags, >= 1 wikilink).
+profile_note: "Jamie Rivera - Professional Experience"
+note_tags: [job-hunt, career, notes/job-hunt]
+
+# A posting passes if any track's filter accepts it; the track is stored and the
+# note groups matches by it. A source's own track is tried first.
+tracks:
+  audio:
+    label: "Audio"
+    filter:
+      # Ported from automation/config.json (the n8n "Strict Audio Filter"): substring
+      # match over title + company + description. Four terms are added for the
+      # AI-audio and annotation targets (marked "added").
+      match_fields: [title, company, description]
+      # "Mask, don't veto": a negative vetoes only in the title.
+      # In the company or description it is blanked out of the text the positives read,
+      # so a real sound-design posting that mentions "voice over" still reaches scoring
+      # and "live sound" / "SoundCloud" can't be the reason to accept.
+      veto_fields: [title]
+      whole_words: false
+      positive_keywords:
+        - audio
+        - sound
+        - music
+        - composer
+        - sfx
+        - foley
+        - wwise
+        - fmod
+        - dialogue
+        - voice director
+        - voice implementation
+        - sound design
+        - sound designer
+        - music director
+        - audio director
+        - audio lead
+        - audio programmer
+        - technical sound
+        - speech            # added
+        - text-to-speech    # added
+        - voice ai          # added
+        - audio data        # added
+      negative_keywords:
+        - soundcloud
+        - sound engineer (broadcast)
+        - live sound
+        - sound stage
+        - audiobook narrator
+        - music teacher
+        - music tutor
+        - music education
+        - music therapist
+        - music producer (artist)
+        - audiologist
+        - music marketing
+        - music journalist
+        - music label
+        - voice actor
+        - voice over
+        - voiceover
+        - telecom
+        - telecommunications
+    # Example queries: put your own city and tools here.
+    jsearch_queries:
+      - game audio designer Wwise remote
+      - sound designer video games Vancouver
+      - technical sound designer FMOD OR Wwise Canada
+      - audio implementation Unity Wwise remote
+      - speech OR audio data annotator remote
+      - AI audio quality evaluator OR audio specialist AI trainer
+  ai_automation:
+    label: "AI and automation"
+    filter:
+      # Title only, whole words: nearly every posting at an AI company says "AI"
+      # somewhere in its description, so the description can't be the test.
+      match_fields: [title]
+      whole_words: true
+      positive_keywords: [ai, a.i., automation, automations, n8n, zapier, make.com, workflow, workflows,
+                          llm, llms, agent, agents, agentic, genai, generative, gpt, chatbot, prompt, rlhf,
+                          ai trainer, ai tutor, annotator, annotation, evaluator, data labeling,
+                          machine learning, ml, rpa, no-code, low-code]
+      negative_keywords: [sales, account executive, account manager, business development, recruiter,
+                          recruiting, counsel, attorney, nurse]
+    jsearch_queries:
+      - ai automation specialist
+      - n8n automation
+      - junior ai engineer
+      - ai trainer remote
+      - llm evaluator remote
+      - junior prompt engineer
+
+# Hosts (and their subdomains) dropped regardless of keywords.
+blocked_domains:
+  - learn4good.com
+
+# General remote-job feeds. The track is left to the filters ("").
+# RemoteOK's API terms ask for a link back and a mention of Remote OK: the note
+# links each RemoteOK posting to its remoteok.com page.
+feeds:
+  - {name: RemoteOK, kind: remoteok, url: "https://remoteok.com/api", track: ""}
+  - {name: WeWorkRemotely, kind: wwr_rss, url: "https://weworkremotely.com/remote-jobs.rss", track: ""}
+
+scoring:
+  method: "haiku"
+  model: "claude-haiku-5-5"
+  max_tokens: 4096        # Haiku 5.5 thinks by default; thinking counts against this
+  show_threshold: 6       # the note and digest show kept postings scoring >= this
+  draft_threshold: 6      # kept postings scoring >= this get a CV draft
+  none_cap: 2             # archetype `none` (no overlap with his skills) is capped here
+  max_description_chars: 20000
+  thin_text_chars: 300    # a description under this is "thin": scored on the title and flagged, not marked down
+  brief_file: "config/job_hunt/brief.example.md"   # what the scorer judges against; point it at your brief.md
+  prompt_file: "src/prompts/job_scorer.md"   # the scorer's system prompt; replaceable
+  # Always shown in the note (⭐), whatever the score, when the posting asks for them.
+  always_show: [Wwise, Unity, composition]
+
+# The first 30 days after the first run: show every match scoring 4+, so his
+# ticks leave a labelled set. Drafts stay at draft_threshold.
+learning:
+  days: 30
+  show_threshold: 4
+
+# After the learning month: up to this many of his recent labelled picks
+# (half applied, half not interested) go into the scorer prompt as examples.
+few_shot:
+  max_examples: 6
+
+drafting:
+  # Drafts are DOCX only (adapt runs without --pdf). The owner edits the DOCX, ticks
+  # "make PDF" in the note, and `hunt pdf` converts that current DOCX.
+  max_draft_attempts: 3
+  # The AI-and-automation track is drafted with the CV automation mode (PR #8,
+  # merged 2026-11-07; its wording is in master_cv.json).
+  automation_cv_mode_ready: true
+  # Per-track options passed to adapt (only `title` and `language` today). Empty until
+  # the CV design for the AI-and-automation track is settled.
+  track_adapt_options: {}
+
+budget:
+  monthly_limit_usd: 60.0   # the job-hunt workspace limit; also a client-side hard stop
+  soft_cap_usd: 55.0        # drafts pause here; scoring carries on
+  draft_reserve_usd: 0.30   # a draft starts only if spend + this stays at or under the soft cap
+
+# USD per million tokens, for the client-side spend ledger.
+# Source: https://platform.claude.com/docs/en/about-claude/pricing, read 2026-11-07.
+# A run makes no LLM calls if a model it would use (scoring.model, or llm.model in
+# config.yaml for the CV drafts) has no row here.
+# - Haiku 5.5: $0.10 in / $0.50 out up to 100,000 prompt tokens; above that the whole
+#   request is $0.50 / $2.50 (the long_* fields).
+# - Sonnet 5.5: $2 in / $10 out. The CV drafts model (config.yaml llm.model).
+# - Sonnet 4.5: $3 in / $15 out. Deprecated, retires 2026-11-30 (model-deprecations
+#   page); its replacement is Sonnet 5.5. Kept so old ledger rows stay priced.
+pricing:
+  claude-haiku-5-5: {input: 0.10, output: 0.50, long_prompt_tokens: 100000, long_input: 0.50, long_output: 2.50}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  claude-sonnet-4-5-20250929: {input: 3.00, output: 15.00}
+
+jsearch:
+  enabled: true
+  host: "jsearch.p.rapidapi.com"
+  # VERIFY the free-tier quota on the RapidAPI dashboard. Never more than
+  # daily_request_cap requests a day (the queries rotate, so every query runs
+  # every couple of days) and never past monthly_request_cap. The cap is shared
+  # by the tracks: 6 a day = 3 audio + 3 AI; an odd cap's extra request moves to
+  # another track each day; a track short of queries hands its spare slots to
+  # the other. It also stops on HTTP 429/403 or "0 requests left".
+  monthly_request_cap: 180
+  daily_request_cap: 6
+
+# Game and audio job sites through Google, via Serper (the old n8n hunt's 50 sites, same order, copied from
+# automation/config.json search_sites): every site, daily (about 1,500 credits a month), past-month results.
+# The key is SERPER_API_KEY in .env. A dry run skips this source to save credits. Only Google's titles and
+# snippets are used (never a fetch of a board's pages; hitmarker.net's terms forbid that), so these postings
+# are thin and get scored on the title (scoring.thin_text_chars).
+serper:
+  enabled: true
+  url: "https://google.serper.dev/search"
+  tbs: "qdr:m"              # past month, to match recency_days
+  num: 10
+  track: audio
+  max_queries_per_run: 51
+  query_suffix: '"audio" OR "sound" OR "music" OR "composer"'
+  sites:
+    - "site:airwiggles.com/c/opportunities"
+    - "site:workwithindies.com"
+    - "site:outscal.com"
+    - "site:hitmarker.net"
+    - "site:gracklehq.com/jobs"
+    - "site:ingamejob.com"
+    - "site:gamejobs.co"
+    - "site:jobs.gamesindustry.biz"
+    - "site:remotegamejobs.com"
+    - "site:ten.gg"
+    - "site:entrylevel.games"
+    - "site:8bitplay.com/jobs"
+    - "site:reddit.com/r/gamedevclassifieds"
+    - "site:gamesjobsdirect.com"
+    - "site:gamesjobslive.niceboard.co"
+    - "site:games-career.com"
+    - "site:gamigion.com/jobs"
+    - "site:skillshot.pl"
+    - "site:sorcery.gg"
+    - "site:isakaba.com"
+    - "site:alexanderrehm.com/gamejobs"
+    - "site:gamedevmap.com"
+    - "site:map.gamesmap.uk"
+    - "site:canadiangamedevs.com"
+    - "site:nzgda.com/jobs"
+    - "site:tsumea.com"
+    - "site:soundlister.com"
+    - "site:audiogang.org"
+    - "site:audio.dev"
+    - "site:asoundeffect.com"
+    - "site:theaudioprogrammer.com"
+    - "site:gamesfactorytalents.com"
+    - "site:builtin.com"
+    - "site:jobs.mcvdevelop.com"
+    - "site:snjv.org"
+    - "site:dutchgamegarden.nl"
+    - "site:indiedb.com"
+    - "site:jobs.workable.com"
+    - "site:jobs.smartrecruiters.com"
+    - "site:boards.greenhouse.io"
+    - "site:ubisoft.com"
+    - "site:weworkremotely.com"
+    - "site:remotive.io"
+    - "site:dice.com"
+    - "site:startup.jobs"
+    - "site:dynamitejobs.com"
+    - "site:getonbrd.world"
+    - "site:hireline.io"
+    - "site:jobs.christran.gg"
+
+tims_spreadsheet:
+  enabled: true
+  track: audio
+  url: "https://docs.google.com/spreadsheets/d/1Kue4iGy1WNpItNyCpaMT9__A_228NmbQ9s_uUcc3wb8/export?format=csv&gid=601103783"
+
+# micro1 job portal (design: "micro1 as a source"). Feeds both tracks: the filters decide.
+# The field mapping was recorded from a real response on 2026-11-07. The listing has no
+# description, so the skills list stands in for it (the source adds a pay line too).
+micro1:
+  enabled: true
+  url: "https://prod-api.micro1.ai/api/v1/job/portal"
+  body: {action: get_all_jobs, filters: {type: [EXPERT]}}
+  page_size: 50
+  max_pages: 10           # 368 listings on 2026-11-07 = 8 pages of 50; the PC's fetch warns if this cuts it short
+  company: micro1
+  # micro1 answers 403 to the VPS, so the PC fetches it (`hunt fetch-micro1`, daily 14:00) and the run reads
+  # the vault file. Set mode: http to POST from wherever the run happens.
+  mode: file
+  source_file: "Job Hunt/_sources/micro1.json"
+  max_file_age_hours: 48
+  track: ""
+  fields: {id: job_id, title: job_name, url: apply_url, description: skills, location: location_type, posted_at: date_posted}
+  url_template: "https://jobs.micro1.ai/post/{id}"
+
+# Upwork gigs arrive through JSearch (upwork.com/freelance-jobs/...); the engine never fetches upwork.com and
+# never submits anything there (Upwork's bot rules risk a permanent block). Hourly gigs below the floor are
+# marked down, not hidden; fixed budgets are ignored; a ticked "draft proposal" box gets a 100-150 word draft
+# in the owner's voice (about $0.05, Sonnet 5.5).
+upwork:
+  rate_floor_usd: {audio: 45, ai_automation: 25}   # USD per hour, by track (example values: set your own)
+  below_floor_penalty: 2                            # points off an hourly gig whose quoted maximum is under the floor
+  proposal_model: "claude-sonnet-5-5"               # needs a pricing row above
+  proposal_max_tokens: 4096
+  prompt_file: "src/prompts/upwork_proposal.md"
+  style_profile: "voice/Style Profile.md"   # under vault.root: the voice reference
+
+# Pages a proposal or a cover letter may link to, after the master CV's own links (label and URL). An audio
+# proposal needs two allowed links, an automation one needs one.
+allowed_links:
+  - {label: "Music portfolio (compositions, searchable by tag)", url: "https://jamie-rivera.example.com/music"}
+  - {label: "Tools and projects page", url: "https://jamie-rivera.example.com/tools"}
+
+# The Telegram digest: a match at the bar gets its own message with buttons (Draft CV, Draft cover letter,
+# Applied, Not interested, Make PDF). The rest are summed up in one line that points at the dashboard.
+telegram:
+  button_min_score: 4       # judged on the score before the Upwork rate-floor penalty; 4 = every match during the learning month (after it, the 6 show bar decides)
+  max_match_messages: 10    # cards a day, the day's best new matches; the rest are on the dashboard
+
+# The page check's location judge and browser fallback (src/job_hunt/page_check.py, design 2026-11-11). Haiku reads
+# the posting page and its Apply page and must quote the location: wrong = dropped, unclear = dashboard only (never
+# a Telegram card). When the fetch hits a bot wall, a JavaScript-only page or no Apply link, headless Chromium opens
+# the page and clicks Apply (it never fills or submits anything).
+page_check:
+  judge_model: "claude-haiku-5-5"   # needs a pricing row above
+  judge_max_tokens: 2048
+  judge_max_chars: 12000            # page text the judge reads, both pages together
+  prompt_file: "src/prompts/location_judge.md"
+  # Where the candidate lives and won't move from (made-up, matches brief.example.md). It fills the prompt's
+  # {home} {city} {country} {outside_of} {ok_places}; local_places (regular expressions, any case) is the safety
+  # net: a "wrong" on a posting that names one becomes "unclear" (a human decides). label names the area in notices.
+  home_area:
+    home: "Vancouver, British Columbia, Canada"
+    city: "Vancouver"
+    country: "Canada"
+    outside_of: "Canada"
+    ok_places: "Vancouver or anywhere in British Columbia (Victoria, Burnaby, Surrey, Kelowna, ...)"
+    label: "British Columbia"
+    local_places: ['vancouver', 'british columbia', 'burnaby', 'surrey\b', 'victoria,\s*BC\b', 'kelowna', ',\s*BC\b']
+  browser: true
+  browser_max_pages: 40             # pages the browser opens per run; `hunt recheck --no-browser-cap` lifts it once
+  browser_timeout_seconds: 20
+  judge_max_tries: 3                # a match the judge couldn't answer (spend stop, error) is retried on this many runs
+
+# The "Draft cover letter" button: Sonnet 5.5 writes it in the Style Profile's voice (about $0.05 each).
+cover_letter:
+  model: "claude-sonnet-5-5"                     # needs a pricing row above
+  max_tokens: 4096
+  prompt_file: "src/prompts/cover_letter.md"
+  style_profile: "voice/Style Profile.md"                        # under vault.root: the voice
+  references_file: "voice/Cover Letter references.md"   # under vault.root: examples

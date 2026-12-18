@@ -1,0 +1,9 @@
+[Unit]
+Description=Job hunt: daily run at 08:00 Toronto time
+
+[Timer]
+OnCalendar=*-*-* 08:00:00 America/Toronto
+Persistent=true
+
+[Install]
+WantedBy=timers.target

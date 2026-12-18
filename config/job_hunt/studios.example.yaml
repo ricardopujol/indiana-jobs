@@ -1,0 +1,18 @@
+# Applicant-tracking boards the engine reads every run: a SHORT EXAMPLE list.
+# Copy it to config/job_hunt/studios.yaml (gitignored), list the boards you want, and point
+# `studios_file` in hunt.yaml at your copy.
+# Add a row any time: name, ats (greenhouse | lever | ashby | workable), slug, track.
+# A slug that stops answering shows up as a source error in the note; it never stops the run.
+studios:
+  # --- audio: game studios ---
+  - {name: "Riot Games", ats: greenhouse, slug: riotgames, track: audio}
+  - {name: "Kabam", ats: lever, slug: kabam, track: audio}
+  - {name: "thatgamecompany", ats: ashby, slug: thatgamecompany, track: audio}
+  - {name: "Devoted Studios", ats: workable, slug: devoted-studios-1, track: audio}
+  # --- audio: AI audio and tooling ---
+  - {name: "ElevenLabs", ats: ashby, slug: elevenlabs, track: audio}
+  - {name: "Spotify", ats: lever, slug: spotify, track: audio}
+  # --- ai_automation: AI and automation companies ---
+  - {name: "Anthropic", ats: greenhouse, slug: anthropic, track: ai_automation}
+  - {name: "n8n", ats: ashby, slug: n8n, track: ai_automation}
+  - {name: "Hugging Face", ats: workable, slug: huggingface, track: ai_automation}

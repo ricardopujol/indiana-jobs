@@ -1,0 +1,32 @@
+{
+  "status": "OK",
+  "request_id": "fixture",
+  "data": [
+    {
+      "job_id": "js-1",
+      "employer_name": "Behaviour Interactive",
+      "job_title": "Sound Designer",
+      "job_apply_link": "https://www.linkedin.com/jobs/view/4000000001/?utm_source=jsearch",
+      "job_google_link": "https://www.google.com/search?q=x",
+      "job_description": "Create sound effects for a multiplayer game using Wwise. Montreal studio, hybrid.",
+      "job_is_remote": false,
+      "job_city": "Montreal",
+      "job_state": "QC",
+      "job_country": "CA",
+      "job_posted_at_datetime_utc": "2026-11-06T14:00:00.000Z"
+    },
+    {
+      "job_id": "js-2",
+      "employer_name": "Remote Audio Co",
+      "job_title": "Junior Audio Implementer",
+      "job_apply_link": "",
+      "job_google_link": "https://www.google.com/search?q=junior+audio",
+      "job_description": "Entry level audio role.",
+      "job_is_remote": true,
+      "job_city": null,
+      "job_state": null,
+      "job_country": "US",
+      "job_posted_at_datetime_utc": "2026-11-05T10:00:00.000Z"
+    }
+  ]
+}

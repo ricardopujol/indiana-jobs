@@ -1,0 +1,32 @@
+{
+  "name": "Devoted Studios",
+  "description": "<p>Remote game studio.</p>",
+  "jobs": [
+    {
+      "title": "Senior Technical Sound Designer",
+      "shortcode": "AB12CD34EF",
+      "employment_type": "Full-time",
+      "telecommuting": true,
+      "url": "https://apply.workable.com/j/AB12CD34EF",
+      "shortlink": "https://apply.workable.com/j/AB12CD34EF",
+      "published_on": "2026-11-03",
+      "created_at": "2026-11-03",
+      "country": "Canada",
+      "city": "Montreal",
+      "state": "Quebec",
+      "description": "<p>Implement audio in <strong>Unity</strong> with FMOD.</p>"
+    },
+    {
+      "title": "Backend Engineer",
+      "shortcode": "ZZ99ZZ99ZZ",
+      "telecommuting": false,
+      "url": "https://apply.workable.com/j/ZZ99ZZ99ZZ",
+      "published_on": "2026-11-01",
+      "created_at": "2026-11-01",
+      "country": "Canada",
+      "city": "Montreal",
+      "state": "Quebec",
+      "description": "<p>APIs.</p>"
+    }
+  ]
+}

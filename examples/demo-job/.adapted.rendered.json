@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "adapted": {
+    "chosen_summary_source": "summary_text",
+    "summary_text": "Game audio implementer with 6 years shipping interactive titles across PC, console, and VR. I treat the audio pipeline like a product — Wwise integration, Python tooling, and the boring infrastructure that lets sound designers move fast.",
+    "experience_order": [
+      {
+        "company_index": 0,
+        "projects_in_order": [
+          {
+            "project_index": 0,
+            "responsibility_ids_in_order": [
+              "pixelpond_studios_stormcaller_002",
+              "pixelpond_studios_stormcaller_001",
+              "pixelpond_studios_stormcaller_003"
+            ],
+            "responsibility_rewrites": {}
+          }
+        ],
+        "direct_responsibility_ids_in_order": [],
+        "direct_responsibility_rewrites": {}
+      },
+      {
+        "company_index": 1,
+        "projects_in_order": [
+          {
+            "project_index": 0,
+            "responsibility_ids_in_order": [
+              "cieloluz_games_tideglass_001",
+              "cieloluz_games_tideglass_002"
+            ],
+            "responsibility_rewrites": {}
+          }
+        ],
+        "direct_responsibility_ids_in_order": [],
+        "direct_responsibility_rewrites": {}
+      }
+    ],
+    "technical_skills_order": [
+      "scripting",
+      "audio_middleware",
+      "engines",
+      "spatial_audio"
+    ],
+    "technical_skills_items_order": {
+      "scripting": [
+        "Python",
+        "C#",
+        "Lua"
+      ],
+      "audio_middleware": [
+        "Wwise",
+        "FMOD Studio"
+      ],
+      "engines": [
+        "Unreal Engine 5",
+        "Unity"
+      ],
+      "spatial_audio": [
+        "Wwise Spatial Audio",
+        "Ambisonics",
+        "Resonance Audio"
+      ]
+    },
+    "soft_skills_selected": [
+      1,
+      0
+    ],
+    "selected_credits_in_order": [],
+    "selected_ai_projects_in_order": [],
+    "ai_project_bullets": {},
+    "project_picks": [],
+    "ai_project_bullet_lists": {},
+    "role_archetype": null,
+    "hidden_skills": [],
+    "hidden_categories": [],
+    "folded_skills": {},
+    "skill_groups": {},
+    "skill_labels": {},
+    "more_projects": [],
+    "more_projects_links": {},
+    "transferable_companies": [],
+    "diff_log": [
+      "Picked summary source 'summary_text' — variants present but canonical fits JD better.",
+      "Reordered Pixelpond responsibilities — moved the Python pipeline bullet to top because JD emphasizes Python tooling.",
+      "Reordered technical_skills: 'scripting' first because JD lists Python as must-have.",
+      "Moved Unreal Engine 5 ahead of Unity in 'engines' — JD specifies UE5.",
+      "Selected soft_skills [1, 0] — JD mentions mentorship and cross-discipline collaboration."
+    ],
+    "gaps": [],
+    "language": "en"
+  },
+  "master": {
+    "personal_info": {
+      "name": "Jamie Rivera",
+      "title": "Senior Game Audio Programmer",
+      "location": {
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "origin": null
+      },
+      "links": {
+        "email": "jamie.rivera@example.com",
+        "website": "https://jamierivera.example.com",
+        "linkedin": "https://linkedin.com/in/jamie-rivera-fake"
+      }
+    },
+    "professional_summary": {
+      "years_of_experience": 6,
+      "specializations": [
+        "Audio Implementation",
+        "Tools Pipeline"
+      ],
+      "highlights": [
+        "Wwise integration for live-service shooter",
+        "Python tooling around Perforce",
+        "Spatial audio for two shipped Quest titles"
+      ],
+      "summary_text": "Game audio implementer with 6 years shipping interactive titles across PC, console, and VR. I treat the audio pipeline like a product — Wwise integration, Python tooling, and the boring infrastructure that lets sound designers move fast.",
+      "variants": {
+        "vr_audio": "Spatial audio specialist with a focus on standalone VR. Wwise spatial audio across two shipped Quest titles, with Python tooling support."
+      },
+      "locked_sentence": {
+        "en": "Game audio implementer with 6 years shipping interactive titles across PC, console, and VR.",
+        "es": "Implementador de audio para videojuegos con 6 años lanzando títulos interactivos para PC, consola y VR."
+      },
+      "experience_since": {},
+      "mode_locked_sentences": {}
+    },
+    "soft_skills": [
+      {
+        "category": "Cross-Discipline Collaboration",
+        "description": "Embedded with engineering and design teams; translate audio constraints into clear technical asks.",
+        "mandatory": false
+      },
+      {
+        "category": "Mentorship",
+        "description": "Mentored two junior implementers on Wwise debugging and adaptive music systems.",
+        "mandatory": false
+      },
+      {
+        "category": "Async Communication",
+        "description": "Strong written communication; comfortable in distributed teams across time zones.",
+        "mandatory": false
+      }
+    ],
+    "technical_skills": {
+      "audio_middleware": [
+        "Wwise",
+        "FMOD Studio"
+      ],
+      "engines": [
+        "Unreal Engine 5",
+        "Unity"
+      ],
+      "scripting": [
+        "Python",
+        "C#",
+        "Lua"
+      ],
+      "spatial_audio": [
+        "Wwise Spatial Audio",
+        "Ambisonics",
+        "Resonance Audio"
+      ]
+    },
+    "selectable_skill_categories": [],
+    "work_experience": [
+      {
+        "company": "Pixelpond Studios",
+        "role": "Senior Audio Programmer",
+        "start_date": "2022-01",
+        "end_date": null,
+        "is_current": true,
+        "projects": [
+          {
+            "title": "Stormcaller",
+            "roles": [
+              "Audio Programmer"
+            ],
+            "platform": "PC / Console",
+            "type": "Live-service co-op shooter",
+            "highlights": [
+              "18% peak memory reduction",
+              "Live-service title"
+            ],
+            "responsibilities": [
+              {
+                "id": "pixelpond_studios_stormcaller_001",
+                "text": "Owned Wwise integration for a live-service co-op shooter, including RTPC-driven mix states and a runtime soundbank streaming system that reduced peak memory by 18%."
+              },
+              {
+                "id": "pixelpond_studios_stormcaller_002",
+                "text": "Built a Python-based asset validation pipeline that catches malformed Wwise WorkUnits before they hit Perforce; cut audio-related broken builds by ~70% across the team."
+              },
+              {
+                "id": "pixelpond_studios_stormcaller_003",
+                "text": "Mentored two junior implementers on adaptive music systems and Wwise debugging."
+              }
+            ],
+            "technologies": [
+              "Wwise",
+              "Python",
+              "Perforce",
+              "Unreal Engine 5"
+            ],
+            "metrics": {
+              "memory_reduction": "18%",
+              "broken_build_reduction": "70%"
+            }
+          }
+        ],
+        "responsibilities": [],
+        "notable_clients": [],
+        "metrics": {},
+        "location": "Remote (Buenos Aires)",
+        "notes": null,
+        "transferable_bullets": []
+      },
+      {
+        "company": "Cieloluz Games",
+        "role": "Audio Designer",
+        "start_date": "2019-05",
+        "end_date": "2021-12",
+        "is_current": false,
+        "projects": [
+          {
+            "title": "Tideglass",
+            "roles": [
+              "Audio Lead"
+            ],
+            "platform": "Quest 3 / PC VR",
+            "type": "VR puzzle",
+            "highlights": [
+              "45 minutes of original music",
+              "Quest 3 launch title"
+            ],
+            "responsibilities": [
+              {
+                "id": "cieloluz_games_tideglass_001",
+                "text": "Designed and implemented sound for a narrative VR title on Quest 2/3, integrating Wwise spatial audio and procedural footstep systems."
+              },
+              {
+                "id": "cieloluz_games_tideglass_002",
+                "text": "Composed and produced original score (45 minutes, hybrid orchestral / electronic)."
+              }
+            ],
+            "technologies": [
+              "Wwise",
+              "Wwise Spatial Audio",
+              "Reaper"
+            ],
+            "metrics": {
+              "music_length": "45 min"
+            }
+          }
+        ],
+        "responsibilities": [],
+        "notable_clients": [],
+        "metrics": {},
+        "location": "Santiago, CL",
+        "notes": null,
+        "transferable_bullets": []
+      }
+    ],
+    "education": [
+      {
+        "institution": "Universidad de Chile",
+        "degree": "B.A. in Sound Engineering",
+        "location": "Santiago, Chile",
+        "start_year": 2014,
+        "end_year": 2018,
+        "dates": null,
+        "honors": [],
+        "notes": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Wwise 301 Certification",
+        "issuer": "Audiokinetic",
+        "year": "2021"
+      }
+    ],
+    "languages": [
+      {
+        "language": "English",
+        "proficiency": "Fluent"
+      },
+      {
+        "language": "Spanish",
+        "proficiency": "Native"
+      }
+    ],
+    "references": "Available upon request"
+  },
+  "supplemental": null,
+  "render": {
+    "role_title": "Senior Audio Programmer",
+    "include_music_link": false,
+    "file_stem": "Jamie Rivera CV - Senior Audio Programmer",
+    "docx": "Jamie Rivera CV - Senior Audio Programmer.docx",
+    "language": "en",
+    "archetype": "implementation",
+    "template": "data/templates/default.docx",
+    "template_sha256": null,
+    "master_source": "tests/fixtures/sample_master_cv.json",
+    "supplemental_source": "",
+    "docx_sha256": null
+  }
+}

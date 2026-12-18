@@ -1,0 +1,23 @@
+{
+  "_comment": "MADE-UP EXAMPLE (persona Jamie Rivera, the test fixture's companies). Copy it to config/automation_wording.json (gitignored) and write your own approved wording. Applied to a master_cv.json by scripts/apply_automation_data.py. Edit the wording here, never in the script.",
+  "approved": "2026-11-07",
+  "mode": "ai_automation",
+  "locked_sentence": {
+    "en": "Building AI automation and LLM tools since 2025, after {years:audio} years of technical audio work for games.",
+    "es": "Desarrollando automatización con IA y herramientas LLM desde 2025, tras {years:audio} años de trabajo técnico en audio para videojuegos."
+  },
+  "summary_variant": "Building AI automation and LLM tools since 2025, after {years:audio} years of technical audio work for games. I build agents, pipelines and automations in Python with Claude Code. They include a CV adapter that won't invent experience and a Telegram job digest. My pipelines ship with tests and validators that keep AI output grounded in its source, plus hard spend caps. Audio taught me to ship on real deadlines for live-service and mobile games.",
+  "transferable_bullets": {
+    "Pixelpond Studios": [
+      "Shipped audio for a live-service shooter, including the Wwise integration and the build checks that kept it stable.",
+      "Built a Python pipeline that generated and checked hundreds of dialogue variations before each release."
+    ],
+    "Cieloluz Games": [
+      "Delivered the full soundtrack and sound design for a mobile puzzle game, from the first sketch to the final mix.",
+      "Built working methods for tight deadlines, turning each director's brief into finished audio."
+    ]
+  },
+  "skills": [
+    {"name": "Webhooks", "category": "agents_and_automation", "after": "Telegram Bots"}
+  ]
+}

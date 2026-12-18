@@ -1,0 +1,238 @@
+# cv-pipeline configuration
+# Override behavior here without editing source.
+
+llm:
+  # Latest Sonnet for adaptation (5.5; 4.5 retires 2026-11-30). Override per-stage if you want.
+  model: "claude-sonnet-5-5"
+  max_tokens_jd_parser: 2048
+  # Headroom for long AI-job replies: at 8192 Sonnet's JSON got cut off (2026-10-02).
+  max_tokens_cv_adapter: 12000
+  temperature: 0.2
+
+# Title under your name when the JD parser classifies a job as `ai_ml`.
+# Every other job copies the posting's title. `adapt --title "..."` overrides both.
+ai_role_title: "Audio Engineer"
+
+# Title under your name when the JD parser classifies a job as `ai_automation`
+# (AI and automation roles with no audio in them). Fixed like ai_role_title, so
+# it can't drift into an overclaim. `adapt --title "..."` still overrides it.
+ai_automation_role_title: "AI Automation Specialist"
+
+paths:
+  # Your CV data. Keep your real paths (for example your notes vault) in config.local.yaml
+  # (gitignored, laid over this file; see config.local.example.yaml). Both data files are
+  # gitignored at these defaults too. Templates/outputs are tool assets and stay in the repo.
+  master_cv: "data/master_cv.json"
+  supplemental_experience: "data/supplemental_experience.json"
+  template: "data/templates/default.docx"
+  outputs_dir: "outputs"
+
+# Visual design — tuned to match the owner's reference CV (a PDF, not in the repo).
+# Fonts: if 'IBM Plex Serif/Sans' isn't installed, Word will substitute
+# (typically Cambria/Calibri). To get exact-match typography, install
+# IBM Plex from https://github.com/IBM/plex (free, OFL).
+rendering:
+  # Colors (hex without '#')
+  accent_color: "1F5A47"
+  muted_color: "767676"
+  body_color: "1F1F1F"
+
+  # Fonts
+  name_font: "IBM Plex Serif"
+  serif_font: "IBM Plex Serif"
+  body_font: "IBM Plex Sans"
+  heading_font: "IBM Plex Sans"
+
+  # Sizes (pt)
+  body_size_pt: 10.0
+  name_size_pt: 30.0
+  title_size_pt: 13.0
+  section_size_pt: 8.5
+  role_size_pt: 13.0
+  project_size_pt: 11.0
+
+  # Section heading character spacing (twentieths of a point: 30 = 1.5pt)
+  section_letter_spacing: 30
+
+  # Page geometry (inches)
+  margin_top: 0.6
+  margin_bottom: 0.6
+  margin_left: 0.7
+  margin_right: 0.7
+  page_width: 8.5
+
+  # Contact-bar links that depend on the job. Set your own in config.local.yaml.
+  # music_links (label: URL) go before the "Portfolio" link on music jobs;
+  # ai_portfolio_url is an "AI Portfolio" link on ai_ml jobs. Empty: no such link.
+  music_links: {}
+  ai_portfolio_url: ""
+
+  # AI jobs: a tighter vertical rhythm that makes room for a third AI
+  # project without cutting content. Nothing horizontal changes.
+  ai_job_overrides:
+    margin_top: 0.45            # was 0.6
+    margin_bottom: 0.45         # was 0.6
+    section_space_before: 6     # pt above each section heading, was 10
+    header_divider: false       # drops the empty line above SUMMARY
+
+# Editorial constraints applied to the adapter and the validator.
+# `banned_phrases` are case-insensitive matches anchored at a word start
+# ("AAA" catches "AAAs", "ML Engineer" skips "HTML engineer"); if any appear in
+# the rendered summary or in any responsibility rewrite, the validator
+# hard-fails and rendering is blocked. A posting title that contains one is
+# replaced by your master title. Add or remove entries as your style evolves.
+content_policy:
+  banned_phrases:
+    - AAA
+    # No official AI credits yet: never relabel the candidate as an AI/ML engineer.
+    - AI Engineer
+    - ML Engineer
+    - Machine Learning Engineer
+    # Spanish, by gender and preposition. Word order is literal: a title like
+    # "Engineer, Machine Learning" isn't caught by a phrase list.
+    - Ingeniero de IA
+    - Ingeniera de IA
+    - Ingeniero/a de IA
+    - Ingeniero en IA
+    - Ingeniera en IA
+    - Ingeniero/a en IA
+    - Ingeniero de ML
+    - Ingeniera de ML
+    - Ingeniero en ML
+    - Ingeniera en ML
+    - Ingeniero de Machine Learning
+    - Ingeniera de Machine Learning
+    - Ingeniero en Machine Learning
+    - Ingeniera en Machine Learning
+    - Ingeniero de Inteligencia Artificial
+    - Ingeniera de Inteligencia Artificial
+    - Ingeniero en Inteligencia Artificial
+    - Ingeniera en Inteligencia Artificial
+
+  # Skills that stay off every CV unless the posting names them. Key = the
+  # skill exactly as written in master_cv.json (its bracket text goes with it);
+  # value = words the posting must contain, matched as whole words, any case;
+  # a plural of the last word also counts. List other spellings separately,
+  # and prefer specific names: "Claude" alone also matches Claude Debussy.
+  # `validate-cv` flags a key that doesn't match a master skill.
+  jd_gated_skills:
+    "Essentia-TensorFlow (Discogs-EffNet)": ["Essentia-TensorFlow", "Discogs-EffNet"]
+    "Beat This!": ["Beat This!"]
+    "TensorFlow": ["TensorFlow"]
+    "ONNX Runtime": ["ONNX"]
+    "scikit-learn": ["scikit-learn", "sklearn"]
+    "CUDA (Local GPU Inference)": ["CUDA"]
+    "Celery / Redis": ["Celery", "Redis"]
+    "Anthropic Managed Agents": ["Managed Agents"]
+    "Structured Outputs (JSON Schema, Tool Use)": ["structured output", "structured outputs"]
+    "Claude API (Anthropic SDK)": ["Claude API", "Anthropic", "Claude Code", "Claude Sonnet", "Claude Opus", "Claude Haiku"]
+    "Gemini API": ["Gemini API", "Google Gemini"]
+    "OpenAI API": ["OpenAI", "Open AI"]
+    "Multimodal Vision Extraction": ["multimodal", "multi-modal"]
+    "Prompt-Injection Defense": ["prompt injection"]
+
+  # Skill categories never shown on any CV. Their skills stay in
+  # master_cv.json; delete a line here to bring a category back.
+  hidden_categories:
+    - ai_image_and_video
+    - software_engineering
+
+  # Jobs the parser classifies as `ai_ml`.
+  ai_jobs:
+    # Never shown on an AI job (redundant next to the AI skill categories).
+    hidden_skills:
+      - "AI Audio Scalability (ElevenLabs, Suno)"
+    # Kept out of the first three skill categories, so the top three are
+    # always the core audio categories that fit the job best.
+    never_in_top_3:
+      - ai_audio_and_music
+      - ml_and_data_stack
+      - llm_engineering
+      - agents_and_automation
+    max_projects: 3
+    # Specialties isn't shown on AI jobs; its skills move into the category
+    # they fit best.
+    fold_skills:
+      "Sound Identity": creative
+      "Adaptive Music": creative
+      "VR Spatialization": technical_implementation
+      "Mobile Optimization": technical_implementation
+
+  # Jobs the parser classifies as `ai_automation`: AI and automation roles with
+  # no audio in them. Design: documentation/RESUMEADAPTER_JOB_HUNT_DESIGN.md,
+  # "The AI / automation track". The summary is the master's `ai_automation`
+  # variant and its own locked sentence (professional_summary.mode_locked_sentences).
+  ai_automation_jobs:
+    # Projects shown with 2 bullets each; every other one is named on the
+    # "More projects" line.
+    max_projects: 6
+    # The skill section on these jobs: these groups, in this order, listing
+    # master skills by their exact text (validate-cv flags a typo). The model
+    # keeps the items a posting cares about. The groups may draw from
+    # hidden_categories (software_engineering); jd_gated_skills still apply
+    # except to always_show_skills.
+    # The owner, 2026-11-07: of REST APIs, webhooks, FMOD and Unreal only Webhooks
+    # is theirs; the other three stay out of this mode.
+    skill_groups:
+      - key: ai_and_agents
+        label: {en: "AI & Agents", es: "IA y agentes"}
+        items:
+          - "Claude API (Anthropic SDK)"
+          - "Claude Code (Subagents, Skills, Hooks)"
+          - "Prompt Engineering"
+          - "Structured Outputs (JSON Schema, Tool Use)"
+          - "RAG (Hybrid FTS + Vector, RRF)"
+          - "LLM Evals (A/B, Reply Gates)"
+      - key: automation_and_integration
+        label: {en: "Automation & Integration", es: "Automatización e integración"}
+        items:
+          - "Python (AI-assisted)"
+          - "n8n"
+          - "Webhooks"
+          - "Telegram Bots"
+          - "Scheduled Pipelines"
+      - key: data_and_infrastructure
+        label: {en: "Data & Infrastructure", es: "Datos e infraestructura"}
+        items:
+          - "SQLite (FTS5, sqlite-vec)"
+          - "FastAPI"
+          - "Docker (GPU)"
+          - "Linux VPS (systemd)"
+          - "Git/Github"
+      - key: testing_and_quality
+        label: {en: "Testing & Quality", es: "Pruebas y calidad"}
+        items:
+          - "pytest"
+          - "Hypothesis (Property-Based Testing)"
+          - "Mutation Testing (mutmut, Stryker)"
+          - "Anti-Hallucination Validators"
+      - key: domain
+        label: {en: "Domain", es: "Dominio"}
+        items:
+          - "Sound Design"
+          - "Music Composition"
+          - "Wwise"
+          - "Unity"
+          - "REAPER ReaScript (Lua, Python)"
+    # Shown on every automation CV, exempt from jd_gated_skills here only
+    # (audio and ai_ml CVs keep the posting gate). The owner, 2026-11-07.
+    always_show_skills:
+      - "Claude API (Anthropic SDK)"
+    # Listed above but not in master_cv.json yet: validate-cv doesn't flag them
+    # and a CV leaves them out until the data has them. (Webhooks was added to the
+    # data on 2026-11-07, so nothing is pending.)
+    pending_skills: []
+    # After the project names on the "More projects" line, in this order (label: URL).
+    # Set your own in config.local.yaml.
+    more_projects_links: {}
+
+validator:
+  # Treat skill-fabrication as a hard error (blocks rendering)
+  fabricated_skills_block: true
+  fabricated_companies_block: true
+  bullet_id_missing_block: true
+  # Rewrite drift is a warning by default — easy to false-positive. When true,
+  # only rewrite-drift warnings block; summary-grounding warnings never do.
+  rewrite_drift_block: false
+  # Length-drift threshold (percent off original) before warning.
+  rewrite_drift_length_pct: 25

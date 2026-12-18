@@ -1,0 +1,6 @@
+[Unit]
+Description=Job hunt: Telegram alert that %i failed
+
+[Service]
+Type=oneshot
+ExecStart=/opt/job-hunt/cv-pipeline/deploy/vps/notify-failure.sh %i

@@ -1,0 +1,12 @@
+{
+  "GET https://boards-api.greenhouse.io/v1/boards/riotgames/jobs?content=true": "greenhouse_riotgames.json",
+  "GET https://api.lever.co/v0/postings/kabam?mode=json": "lever_kabam.json",
+  "GET https://api.ashbyhq.com/posting-api/job-board/elevenlabs": "ashby_elevenlabs.json",
+  "GET https://apply.workable.com/api/v1/widget/accounts/devoted-studios-1?details=true": "workable_devoted.json",
+  "GET https://remoteok.com/api": "remoteok.json",
+  "GET https://weworkremotely.com/remote-jobs.rss": "wwr.rss",
+  "GET https://jsearch.p.rapidapi.com/search?date_posted=week&num_pages=1&page=1&query=sound+designer+games": "jsearch_sound_designer_games.json",
+  "GET https://docs.google.com/spreadsheets/d/1Kue4iGy1WNpItNyCpaMT9__A_228NmbQ9s_uUcc3wb8/export?format=csv&gid=601103783": "tims.csv",
+  "POST https://prod-api.micro1.ai/api/v1/job/portal?keyword=&limit=50&page=1": "micro1_page1.json",
+  "POST https://google.serper.dev/search": "serper_search.json"
+}

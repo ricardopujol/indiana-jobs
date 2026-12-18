@@ -1,0 +1,73 @@
+# Environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Project outputs
+outputs/*
+!outputs/.gitkeep
+# The CVs and cover letters synced from the VPS (scripts/sync_applications.ps1): personal, never committed.
+/applications/
+# A CV or letter dropped in the repo root (a real CV PDF was committed here once, in the first commit).
+/*.pdf
+/*.docx
+
+# Cached LLM responses (if added later)
+.cache/
+
+# --- sync-docs (gitignore) ---
+# documentation/ is mirrored to the Obsidian vault and kept OUT of GitHub by
+# default. Only the index README is tracked. Delete this block to push the docs.
+documentation/*
+!documentation/README.md
+# --- end sync-docs (gitignore) ---
+
+# Job hunt engine state (SQLite store, fixture runs)
+state/
+
+# Private config: the owner's own copies. Each has a tracked made-up `*.example.*` next to it;
+# copy the example to the real name and fill it in. deploy/vps/deploy.sh ships them to the VPS.
+config.local.yaml
+config/automation_wording.json
+config/job_hunt/hunt.yaml
+config/job_hunt/brief.md
+config/job_hunt/studios.yaml
+config/job_hunt/prompts/
+data/master_cv.json
+data/supplemental_experience.json
+# The personal-data guard's tokens (tests/test_no_personal_data.py; example: config/private-guard.example.txt)
+config/private-guard.txt
+
+# The VPS ssh target for deploy/vps/push-private-config.sh (one line)
+deploy/vps/vps.local
+
+# Local files that must never be committed
+apis.txt
+scp
+AGENTS.md
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

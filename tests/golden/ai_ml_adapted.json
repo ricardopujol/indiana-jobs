@@ -1,0 +1,99 @@
+{
+  "chosen_summary_source": "summary_text",
+  "summary_text": "Game audio implementer with 6 years shipping interactive titles across PC, console, and VR. I build Wwise tools.",
+  "experience_order": [
+    {
+      "company_index": 0,
+      "projects_in_order": [
+        {
+          "project_index": 0,
+          "responsibility_ids_in_order": [
+            "pixelpond_studios_stormcaller_002",
+            "pixelpond_studios_stormcaller_001",
+            "pixelpond_studios_stormcaller_003"
+          ],
+          "responsibility_rewrites": {}
+        }
+      ],
+      "direct_responsibility_ids_in_order": [],
+      "direct_responsibility_rewrites": {}
+    },
+    {
+      "company_index": 1,
+      "projects_in_order": [
+        {
+          "project_index": 0,
+          "responsibility_ids_in_order": [
+            "cieloluz_games_tideglass_001",
+            "cieloluz_games_tideglass_002"
+          ],
+          "responsibility_rewrites": {}
+        }
+      ],
+      "direct_responsibility_ids_in_order": [],
+      "direct_responsibility_rewrites": {}
+    }
+  ],
+  "technical_skills_order": [
+    "scripting",
+    "audio_middleware",
+    "engines",
+    "spatial_audio"
+  ],
+  "technical_skills_items_order": {
+    "scripting": [
+      "Python",
+      "C#"
+    ],
+    "audio_middleware": [
+      "Wwise",
+      "FMOD Studio"
+    ],
+    "engines": [
+      "Unreal Engine 5",
+      "Unity",
+      "Resonance Audio"
+    ],
+    "spatial_audio": [
+      "Wwise Spatial Audio"
+    ]
+  },
+  "soft_skills_selected": [
+    1,
+    0
+  ],
+  "selected_credits_in_order": [],
+  "selected_ai_projects_in_order": [
+    3,
+    0,
+    1
+  ],
+  "ai_project_bullets": {
+    "3": 1,
+    "0": 0,
+    "1": 0
+  },
+  "role_archetype": "ai_ml",
+  "hidden_skills": [
+    "Ambisonics",
+    "Lua"
+  ],
+  "hidden_categories": [],
+  "folded_skills": {
+    "Resonance Audio": "engines"
+  },
+  "diff_log": [
+    "Picked summary source 'summary_text' — variants present but canonical fits JD better.",
+    "Reordered Pixelpond responsibilities — moved the Python pipeline bullet to top because JD emphasizes Python tooling.",
+    "Reordered technical_skills: 'scripting' first because JD lists Python as must-have.",
+    "Moved Unreal Engine 5 ahead of Unity in 'engines' — JD specifies UE5.",
+    "Selected soft_skills [1, 0] — JD mentions mentorship and cross-discipline collaboration.",
+    "Removed non-master skill(s) from 'spatial_audio': Ambisonics, Resonance Audio",
+    "Removed non-master skill(s) from 'scripting': Lua",
+    "Moved spatial_audio out of the top 3 skill categories (AI job)",
+    "Kept the first 3 selected AI projects (AI job)",
+    "Ignored AI project bullet choices for project(s) 9"
+  ],
+  "gaps": [],
+  "language": "en"
+}

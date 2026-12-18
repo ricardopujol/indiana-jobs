@@ -1,0 +1,14 @@
+[Unit]
+Description=Job hunt: run actions queued from the dashboard (CV, cover letter, PDF)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+OnFailure=job-hunt-failure@%n.service
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+# Skip (no container, no commit) unless something is queued. Telegram presses wake bot.sh's own work pass;
+# dashboard presses only write a queued row, so this picks them up within a minute.
+ExecCondition=/opt/job-hunt/cv-pipeline/deploy/vps/queue-pending.sh
+ExecStart=/opt/job-hunt/cv-pipeline/deploy/vps/hunt.sh bot
+TimeoutStartSec=30min

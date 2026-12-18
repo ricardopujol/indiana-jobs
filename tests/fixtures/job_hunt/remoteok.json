@@ -1,0 +1,26 @@
+[
+  {"last_updated": 1793972860, "legal": "API Terms of Service: Please link back to the URL on Remote OK and mention Remote OK as a source."},
+  {
+    "slug": "remote-junior-ai-automation-specialist-flowbase-2000001",
+    "id": "2000001",
+    "epoch": "1793972860",
+    "date": "2026-11-06T13:47:40+00:00",
+    "company": "Flowbase",
+    "position": "Junior AI Automation Specialist (n8n)",
+    "tags": ["automation", "ai"],
+    "location": "Worldwide",
+    "url": "https://remoteOK.com/remote-jobs/remote-junior-ai-automation-specialist-flowbase-2000001",
+    "description": "<p>Build n8n and Make workflows that connect our clients' tools. Junior friendly.</p>"
+  },
+  {
+    "id": "2000002",
+    "date": "2026-11-05T10:00:00+00:00",
+    "company": "Ledgerly",
+    "position": "Senior Accountant",
+    "location": "USA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-accountant-ledgerly-2000002",
+    "description": "<p>Close the books.</p>"
+  },
+  {"id": "2000003", "date": "2026-11-05T10:00:00+00:00", "company": "", "position": "No Company Role",
+   "url": "https://remoteOK.com/remote-jobs/x-2000003", "description": "x"}
+]

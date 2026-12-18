@@ -1,0 +1,9 @@
+# The owner's private config: gitignored, so the VPS code clone never gets it from git.
+# One path per line, relative to the repo root (a folder is copied whole). Read by deploy.sh (on the VPS) and
+# push-private-config.sh (on the PC). Each file has a tracked made-up *.example.* next to it.
+config.local.yaml
+config/automation_wording.json
+config/job_hunt/hunt.yaml
+config/job_hunt/brief.md
+config/job_hunt/studios.yaml
+config/job_hunt/prompts

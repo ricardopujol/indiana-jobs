@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+documentation/
+outputs/
+state/
+tests/
+**/__pycache__
+*.egg-info
+.venv
+.claude/

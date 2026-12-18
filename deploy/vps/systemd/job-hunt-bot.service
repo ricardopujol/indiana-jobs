@@ -1,0 +1,25 @@
+[Unit]
+Description=Job hunt: Telegram button listener (always on)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+OnFailure=job-hunt-failure@%n.service
+# A crash loop ends in the failed state (and the Telegram alert) instead of restarting forever in silence.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+Environment=HOME=/root
+ExecStart=/opt/job-hunt/cv-pipeline/deploy/vps/bot.sh
+Restart=always
+RestartSec=10
+# bot.sh handles TERM itself (stops the poll container, tells hunt.sh to stop its own and keep the lock until it
+# has), so there is nobody else to kill. It exits 0 on a normal stop; 143 is accepted too, so a plain
+# `systemctl stop` or `restart` (every deploy) never lands in "failed" and never sends the failure alert.
+# TimeoutStopSec must stay above the container stop timeouts: 10 s for the poll plus 30 s for a work pass.
+KillMode=mixed
+SuccessExitStatus=143
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target

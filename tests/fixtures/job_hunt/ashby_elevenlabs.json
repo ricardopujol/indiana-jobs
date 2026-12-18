@@ -1,0 +1,41 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "7d1c0000-0000-4000-8000-00000000000a",
+      "title": "Audio Data Specialist (Contract)",
+      "employmentType": "Contract",
+      "location": "Remote",
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-06T08:30:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "jobUrl": "https://jobs.ashbyhq.com/elevenlabs/7d1c0000-0000-4000-8000-00000000000a",
+      "descriptionHtml": "<p>Rate and label speech and sound effects for our audio models. Trained ears required.</p>",
+      "descriptionPlain": "Rate and label speech and sound effects for our audio models. Trained ears required."
+    },
+    {
+      "id": "7d1c0000-0000-4000-8000-00000000000b",
+      "title": "Sound Designer (internal draft)",
+      "location": "London",
+      "publishedAt": "2026-11-06T08:30:00.000+00:00",
+      "isListed": false,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "jobUrl": "https://jobs.ashbyhq.com/elevenlabs/7d1c0000-0000-4000-8000-00000000000b",
+      "descriptionPlain": "Not listed."
+    },
+    {
+      "id": "7d1c0000-0000-4000-8000-00000000000c",
+      "title": "Account Executive",
+      "location": "New York",
+      "publishedAt": "2026-11-02T08:30:00.000+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "Hybrid",
+      "jobUrl": "https://jobs.ashbyhq.com/elevenlabs/7d1c0000-0000-4000-8000-00000000000c",
+      "descriptionHtml": "<p>Sell software.</p>"
+    }
+  ]
+}

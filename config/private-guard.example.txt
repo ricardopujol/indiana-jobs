@@ -1,0 +1,10 @@
+# MADE-UP EXAMPLE. Copy it to config/private-guard.txt (gitignored) and list your own tokens.
+# tests/test_no_personal_data.py fails if any file git would commit holds one of them.
+# One token per line, case-insensitive. A line starting "re:" is a regular expression. "#" starts a comment.
+# The test also takes, by itself, the name, links, employers, project titles, clients and locked sentences from
+# your master CV (paths.master_cv in config.local.yaml), your git user.name and user.email, and a Users/<you> path.
+# It splits a multi-word employer or client into its brand words, but list the short form you or others write
+# for any employer anyway (a nickname, an acronym, a name shorter than 5 letters).
+jamie-rivera-private-handle
+my-private-repo-name
+re:\bmy-vps-\d{4,}\b

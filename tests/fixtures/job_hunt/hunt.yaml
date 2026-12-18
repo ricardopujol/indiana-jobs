@@ -1,0 +1,247 @@
+# Fixture copy of config/job_hunt/hunt.yaml for `hunt run --fixtures` and the CLI tests.
+# Differences from the real file: paths.db, vault.root, studios_file, the JSearch queries
+# (one, for audio), micro1.enabled and serper.enabled (both off here) and recency_days (7 here, 30 there).
+# Everything else, micro1.mode
+# included, is identical; a test that needs the HTTP path sets mode: http itself.
+
+paths:
+  db: "state/job_hunt/fixture/hunt.db"
+
+vault:
+  root: "state/job_hunt/fixture/vault"
+  master_cv: "CV Source/master_cv.json"
+  supplemental_experience: "CV Source/supplemental_experience.json"
+  notes_dir: "Job Hunt"
+  drafts_dir: "Job Hunt/CV drafts"
+
+studios_file: "tests/fixtures/job_hunt/studios.yaml"
+
+recency_days: 7
+expire_after_days: 30
+rerender_days: 7
+
+profile_note: "Jamie Rivera - Professional Experience"
+note_tags: [job-hunt, career, notes/job-hunt]
+
+tracks:
+  audio:
+    label: "Audio"
+    filter:
+      match_fields: [title, company, description]
+      veto_fields: [title]
+      whole_words: false
+      positive_keywords:
+        - audio
+        - sound
+        - music
+        - composer
+        - sfx
+        - foley
+        - wwise
+        - fmod
+        - dialogue
+        - voice director
+        - voice implementation
+        - sound design
+        - sound designer
+        - music director
+        - audio director
+        - audio lead
+        - audio programmer
+        - technical sound
+        - speech
+        - text-to-speech
+        - voice ai
+        - audio data
+      negative_keywords:
+        - soundcloud
+        - sound engineer (broadcast)
+        - live sound
+        - sound stage
+        - audiobook narrator
+        - music teacher
+        - music tutor
+        - music education
+        - music therapist
+        - music producer (artist)
+        - audiologist
+        - music marketing
+        - music journalist
+        - music label
+        - voice actor
+        - voice over
+        - voiceover
+        - telecom
+        - telecommunications
+    jsearch_queries: [sound designer games]
+  ai_automation:
+    label: "AI and automation"
+    filter:
+      match_fields: [title]
+      whole_words: true
+      positive_keywords: [ai, a.i., automation, automations, n8n, zapier, make.com, workflow, workflows,
+                          llm, llms, agent, agents, agentic, genai, generative, gpt, chatbot, prompt, rlhf,
+                          ai trainer, ai tutor, annotator, annotation, evaluator, data labeling,
+                          machine learning, ml, rpa, no-code, low-code]
+      negative_keywords: [sales, account executive, account manager, business development, recruiter,
+                          recruiting, counsel, attorney, nurse]
+    jsearch_queries: []
+
+blocked_domains:
+  - learn4good.com
+
+feeds:
+  - {name: RemoteOK, kind: remoteok, url: "https://remoteok.com/api", track: ""}
+  - {name: WeWorkRemotely, kind: wwr_rss, url: "https://weworkremotely.com/remote-jobs.rss", track: ""}
+
+scoring:
+  method: "haiku"
+  model: "claude-haiku-5-5"
+  max_tokens: 4096
+  show_threshold: 6
+  draft_threshold: 6
+  none_cap: 2
+  max_description_chars: 20000
+  thin_text_chars: 300
+  brief_file: "config/job_hunt/brief.example.md"
+  prompt_file: "src/prompts/job_scorer.md"
+  always_show: [Wwise, Unity, composition]
+
+learning:
+  days: 30
+  show_threshold: 4
+
+few_shot:
+  max_examples: 6
+
+drafting:
+  max_draft_attempts: 3
+  automation_cv_mode_ready: false
+  track_adapt_options: {}
+
+budget:
+  monthly_limit_usd: 60.0
+  soft_cap_usd: 55.0
+  draft_reserve_usd: 0.30
+
+pricing:
+  claude-haiku-5-5: {input: 0.10, output: 0.50, long_prompt_tokens: 100000, long_input: 0.50, long_output: 2.50}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  claude-sonnet-4-5-20250929: {input: 3.00, output: 15.00}
+
+jsearch:
+  enabled: true
+  host: "jsearch.p.rapidapi.com"
+  monthly_request_cap: 180
+  daily_request_cap: 6
+
+serper:
+  enabled: false            # off here, like micro1: a test that needs it turns it on itself
+  url: "https://google.serper.dev/search"
+  tbs: "qdr:m"
+  num: 10
+  track: audio
+  max_queries_per_run: 51
+  query_suffix: '"audio" OR "sound" OR "music" OR "composer"'
+  sites:
+    - "site:airwiggles.com/c/opportunities"
+    - "site:workwithindies.com"
+    - "site:outscal.com"
+    - "site:hitmarker.net"
+    - "site:gracklehq.com/jobs"
+    - "site:ingamejob.com"
+    - "site:gamejobs.co"
+    - "site:jobs.gamesindustry.biz"
+    - "site:remotegamejobs.com"
+    - "site:ten.gg"
+    - "site:entrylevel.games"
+    - "site:8bitplay.com/jobs"
+    - "site:reddit.com/r/gamedevclassifieds"
+    - "site:gamesjobsdirect.com"
+    - "site:gamesjobslive.niceboard.co"
+    - "site:games-career.com"
+    - "site:gamigion.com/jobs"
+    - "site:skillshot.pl"
+    - "site:sorcery.gg"
+    - "site:isakaba.com"
+    - "site:alexanderrehm.com/gamejobs"
+    - "site:gamedevmap.com"
+    - "site:map.gamesmap.uk"
+    - "site:canadiangamedevs.com"
+    - "site:nzgda.com/jobs"
+    - "site:tsumea.com"
+    - "site:soundlister.com"
+    - "site:audiogang.org"
+    - "site:audio.dev"
+    - "site:asoundeffect.com"
+    - "site:theaudioprogrammer.com"
+    - "site:gamesfactorytalents.com"
+    - "site:builtin.com"
+    - "site:jobs.mcvdevelop.com"
+    - "site:snjv.org"
+    - "site:dutchgamegarden.nl"
+    - "site:indiedb.com"
+    - "site:jobs.workable.com"
+    - "site:jobs.smartrecruiters.com"
+    - "site:boards.greenhouse.io"
+    - "site:ubisoft.com"
+    - "site:weworkremotely.com"
+    - "site:remotive.io"
+    - "site:dice.com"
+    - "site:startup.jobs"
+    - "site:dynamitejobs.com"
+    - "site:getonbrd.world"
+    - "site:hireline.io"
+    - "site:jobs.christran.gg"
+
+tims_spreadsheet:
+  enabled: true
+  track: audio
+  url: "https://docs.google.com/spreadsheets/d/1Kue4iGy1WNpItNyCpaMT9__A_228NmbQ9s_uUcc3wb8/export?format=csv&gid=601103783"
+
+micro1:
+  enabled: false
+  url: "https://prod-api.micro1.ai/api/v1/job/portal"
+  body: {action: get_all_jobs, filters: {type: [EXPERT]}}
+  page_size: 50
+  max_pages: 10
+  company: micro1
+  mode: file
+  source_file: "Job Hunt/_sources/micro1.json"
+  max_file_age_hours: 48
+  track: ""
+  fields: {id: job_id, title: job_name, url: apply_url, description: skills, location: location_type, posted_at: date_posted}
+  url_template: "https://jobs.micro1.ai/post/{id}"
+
+upwork:
+  rate_floor_usd: {audio: 45, ai_automation: 25}
+  below_floor_penalty: 2
+  proposal_model: "claude-sonnet-5-5"
+  proposal_max_tokens: 4096
+  prompt_file: "src/prompts/upwork_proposal.md"
+  style_profile: "voice/Style Profile.md"
+
+allowed_links:
+  - {label: "Music portfolio (compositions, searchable by tag)", url: "https://jamie-rivera.example.com/music"}
+  - {label: "Tools and projects page", url: "https://jamie-rivera.example.com/tools"}
+
+telegram:
+  button_min_score: 4
+  max_match_messages: 10
+
+cover_letter:
+  model: "claude-sonnet-5-5"
+  max_tokens: 4096
+  prompt_file: "src/prompts/cover_letter.md"
+  style_profile: "voice/Style Profile.md"
+  references_file: "voice/Cover Letter references.md"
+
+page_check:
+  home_area:                    # the fixture persona's (made-up, same as hunt.example.yaml)
+    home: "Vancouver, British Columbia, Canada"
+    city: "Vancouver"
+    country: "Canada"
+    outside_of: "Canada"
+    ok_places: "Vancouver or anywhere in British Columbia (Victoria, Burnaby, Surrey, Kelowna, ...)"
+    label: "British Columbia"
+    local_places: ['vancouver', 'british columbia', 'burnaby', 'surrey\b', 'victoria,\s*BC\b', 'kelowna', ',\s*BC\b']

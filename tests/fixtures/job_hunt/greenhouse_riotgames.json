@@ -1,0 +1,24 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://www.riotgames.com/en/work-with-us/job/9000001?gh_jid=9000001&utm_source=x",
+      "id": 9000001,
+      "title": "Senior Sound Designer",
+      "company_name": "Riot Games",
+      "location": {"name": "Remote - North America"},
+      "updated_at": "2026-11-06T10:00:00-04:00",
+      "first_published": "2026-11-05T09:00:00-04:00",
+      "content": "&lt;p&gt;Design sound for a live game. &lt;strong&gt;Wwise&lt;/strong&gt; required.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years of game audio&lt;/li&gt;&lt;/ul&gt;"
+    },
+    {
+      "absolute_url": "https://www.riotgames.com/en/work-with-us/job/9000002",
+      "id": 9000002,
+      "title": "3D Character Artist",
+      "company_name": "Riot Games",
+      "location": {"name": "Los Angeles, USA"},
+      "updated_at": "2026-11-04T10:00:00-07:00",
+      "content": "&lt;p&gt;Model characters.&lt;/p&gt;"
+    }
+  ],
+  "meta": {"total": 2}
+}

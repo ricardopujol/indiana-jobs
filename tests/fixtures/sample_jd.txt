@@ -1,0 +1,29 @@
+Senior Audio Programmer — Lumenforge Interactive (Remote, EU/LATAM)
+
+About us
+Lumenforge is a 35-person studio building a live-service co-op action title in Unreal Engine 5. We ship to PC and consoles. We're audio-led: our sound design and adaptive music systems are central to gameplay feel.
+
+What you'll do
+- Own and extend the Wwise integration in Unreal Engine 5: events, RTPCs, switch containers, and runtime mix profiles.
+- Build and maintain Python tooling around Perforce to keep the audio pipeline fast and predictable.
+- Profile audio at runtime, hunt down memory and CPU spikes, and own the soundbank loading strategy.
+- Pair with sound designers and composers to ship adaptive music that reacts to gameplay state.
+- Mentor mid-level implementers; review pull requests; influence audio architecture decisions.
+
+Requirements (must-have)
+- 5+ years of professional game-audio implementation experience.
+- Deep, hands-on Wwise expertise. You've shipped at least one title with Wwise as the audio middleware.
+- Strong Python for tooling. We use it daily for asset validation and Perforce automation.
+- Experience with Unreal Engine 5 (or UE4 with willingness to ramp on UE5 quickly).
+- Comfort owning the audio pipeline as a product, not a side concern.
+
+Nice to have
+- Live-service experience (we ship updates every six weeks).
+- Spatial audio chops; some of our content is intended for future VR ports.
+- Mentorship experience.
+
+What we offer
+- Remote-first, async-leaning culture. Some overlap with European hours expected.
+- Audio-led culture: you'll have a real seat at the design table, not just an implementation queue.
+
+To apply: send a short note + portfolio. No unpaid trials.

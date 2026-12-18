@@ -1,0 +1,32 @@
+{
+  "searchParameters": {"q": "site:workwithindies.com \"audio\" OR \"sound\" OR \"music\" OR \"composer\"", "type": "search", "num": 10, "tbs": "qdr:m", "engine": "google"},
+  "organic": [
+    {
+      "title": "Sound Designer - Remote | Work With Indies",
+      "link": "https://workwithindies.com/careers/sound-designer-4821/?utm_source=google",
+      "snippet": "Indie studio seeks a Sound Designer to create SFX and implement them in Wwise. Remote, worldwide.",
+      "date": "3 days ago",
+      "position": 1
+    },
+    {
+      "title": "Audio Programmer (C++) at Pixel Forge",
+      "link": "https://workwithindies.com/careers/audio-programmer-5107",
+      "snippet": "Build the audio engine for our next title.",
+      "date": "Nov 3, 2026",
+      "position": 2
+    },
+    {
+      "title": "Composer for narrative game",
+      "link": "https://workwithindies.com/careers/composer-5120",
+      "snippet": "Original score for a story-driven adventure.",
+      "location": "Toronto, ON",
+      "position": 3
+    },
+    {
+      "title": "Result without a link",
+      "snippet": "Nothing to open.",
+      "position": 4
+    }
+  ],
+  "credits": 1
+}

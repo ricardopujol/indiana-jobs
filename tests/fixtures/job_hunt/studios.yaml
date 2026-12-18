@@ -1,0 +1,6 @@
+# The four boards recorded under tests/fixtures/job_hunt/ (see manifest.json).
+studios:
+  - {name: "Riot Games", ats: greenhouse, slug: riotgames, track: audio}
+  - {name: "Kabam", ats: lever, slug: kabam, track: audio}
+  - {name: "ElevenLabs", ats: ashby, slug: elevenlabs, track: audio}
+  - {name: "Devoted Studios", ats: workable, slug: devoted-studios-1, track: audio}

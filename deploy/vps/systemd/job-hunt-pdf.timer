@@ -1,0 +1,9 @@
+[Unit]
+Description=Job hunt: PDF pass every 10 minutes
+
+[Timer]
+OnCalendar=*:0/10
+Persistent=false
+
+[Install]
+WantedBy=timers.target
