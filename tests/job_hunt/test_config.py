@@ -93,8 +93,8 @@ def _sections(text):
     return parts
 
 
-def test_fmod_and_unreal_are_not_his_skills_but_fmod_postings_are_still_scored():
-    """The owner, 2026-11-07: FMOD and Unreal aren't his skills. FMOD stays an audio keyword for the pre-filter."""
+def test_fmod_and_unreal_are_not_the_personas_skills_but_fmod_postings_are_still_scored():
+    """The example persona has neither FMOD nor Unreal. FMOD stays an audio keyword for the pre-filter."""
     cfg = _load()
     brief = _sections(resolve(ROOT, cfg.scoring.brief_file).read_text(encoding="utf-8"))
     assert cfg.scoring.always_show == ["Wwise", "Unity", "composition"]

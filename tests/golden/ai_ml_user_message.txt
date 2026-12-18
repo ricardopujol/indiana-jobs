@@ -228,7 +228,7 @@
   "credits": [],
   "ai_projects": [
     {
-      "title": "Suno Pipeline",
+      "title": "Tidepool Pipeline",
       "role": "",
       "year": 2026,
       "context": "",
@@ -244,7 +244,7 @@
       "link_label": ""
     },
     {
-      "title": "Genghis Khan",
+      "title": "Northwind Atlas",
       "role": "",
       "year": "",
       "context": "",
@@ -259,7 +259,7 @@
       "link_label": ""
     },
     {
-      "title": "Agent Creator",
+      "title": "Promptsmith",
       "role": "",
       "year": "",
       "context": "",
@@ -275,7 +275,7 @@
       "link_label": ""
     },
     {
-      "title": "Resume Adapter",
+      "title": "Ledger Lens",
       "role": "",
       "year": "",
       "context": "",

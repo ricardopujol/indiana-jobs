@@ -84,7 +84,7 @@ rendering:
 content_policy:
   banned_phrases:
     - AAA
-    # No official AI credits yet: never relabel the candidate as an AI/ML engineer.
+    # Titles the CV must never give the candidate unless the master CV backs them.
     - AI Engineer
     - ML Engineer
     - Machine Learning Engineer
@@ -171,8 +171,8 @@ content_policy:
     # keeps the items a posting cares about. The groups may draw from
     # hidden_categories (software_engineering); jd_gated_skills still apply
     # except to always_show_skills.
-    # The owner, 2026-11-07: of REST APIs, webhooks, FMOD and Unreal only Webhooks
-    # is theirs; the other three stay out of this mode.
+    # List only skills the master CV really has; a skill left out here never
+    # shows in this mode.
     skill_groups:
       - key: ai_and_agents
         label: {en: "AI & Agents", es: "IA y agentes"}

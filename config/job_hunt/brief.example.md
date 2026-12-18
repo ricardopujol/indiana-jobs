@@ -5,7 +5,7 @@ The scorer reads this for every posting, instead of the whole CV. Edit it like a
 The engine applies the gates in code (location, the junior rule, the `none` cap). This brief tells the scorer what to look for and how to score fit.
 
 ## Who I am
-Game-audio professional: audio since 2014 (podcast and advertising music), game audio 2018-2026. Sound design, audio implementation (Wwise, Unity), composition. Since 2025 I build AI tools and automations with Python and Claude (AI-assisted). Based in Vancouver, Canada. English and Spanish.
+Jamie Rivera, a made-up game audio programmer for this example. Audio implementation in Wwise and Unity, tools in Python, some sound design and a little composition. Builds small AI helpers for audio pipelines on the side. Based in Vancouver, Canada. English and Spanish.
 
 ## Archetypes (pick exactly one)
 - game_audio: audio roles at game studios that mix design and implementation (audio designer, technical sound designer, audio implementer).
@@ -26,7 +26,7 @@ Game-audio professional: audio since 2014 (podcast and advertising music), game 
 - flag: the posting doesn't say, or says something unclear. Explain it in why.
 
 ## Seniority and the junior rule
-In my words: "I wouldn't accept junior jobs in sound design, composition or game audio (unless it's on Unreal and doesn't ask for major experience with it, so I can learn by doing). Other than that, I'm OK with junior jobs in anything I don't have much experience with."
+Jamie's rule, as an example of how to write yours: "I wouldn't accept junior jobs in my main fields (sound design, composition, game audio). One exception: a role built on Unreal that asks for little Unreal experience. Junior roles in other fields are fine." The engine applies this rule in code (`src/job_hunt/gate.py`); change both together.
 
 So report seniority as the posting states it (intern, entry, mid, senior, unknown) and quote the words in seniority_quote. For roles centred on Unreal, set unreal_focus and say how much Unreal experience they ask for (none, some, major, unknown), quoting it in unreal_quote. Don't lower the score for seniority: the engine applies the rule.
 

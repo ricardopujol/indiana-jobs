@@ -338,7 +338,7 @@ def test_sanitizer_keeps_an_empty_non_selectable_category():
 AI_PROJECTS = {
     "ai_projects": [
         {
-            "title": "Suno Pipeline",
+            "title": "Tidepool Pipeline",
             "role": "Architect",
             "year": 2026,
             "context": "AI music production for paying clients",
@@ -347,7 +347,7 @@ AI_PROJECTS = {
             "tags": ["llm", "generative_music"],
         },
         {
-            "title": "Genghis Khan",
+            "title": "Northwind Atlas",
             "role": "Designer",
             "year": "2026",
             "context": "Telegram personal-memory agent",
@@ -368,7 +368,7 @@ def _supplemental():
 
 def test_supplemental_parses_ai_projects():
     sup = _supplemental()
-    assert [p.title for p in sup.ai_projects] == ["Suno Pipeline", "Genghis Khan"]
+    assert [p.title for p in sup.ai_projects] == ["Tidepool Pipeline", "Northwind Atlas"]
     assert sup.ai_projects[0].bullets == ["Orchestrated 9 LLM subagents.", "Built linguistic quality gates."]
 
 
@@ -394,7 +394,7 @@ def test_markdown_renders_selected_ai_projects_in_order():
     adapted.selected_ai_projects_in_order = [1, 0]
     md = render_markdown(master, adapted, supplemental=_supplemental())
     section = md[md.index("## Selected AI Projects"):]
-    assert section.index("Genghis Khan") < section.index("Suno Pipeline")
+    assert section.index("Northwind Atlas") < section.index("Tidepool Pipeline")
     assert "— Orchestrated 9 LLM subagents." in section
     assert "[Repo](https://example.com/gk)" in section
     assert "not rendered" not in md
@@ -432,7 +432,7 @@ def test_docx_renders_selected_ai_projects(tmp_path):
     render_docx(master, adapted, tmp_path / "missing.docx", out, supplemental=_supplemental())
     text = "\n".join(p.text for p in Document(str(out)).paragraphs)
     assert "SELECTED AI PROJECTS" in text
-    assert "Suno Pipeline" in text
+    assert "Tidepool Pipeline" in text
     assert "Built linguistic quality gates." in text
     assert "Orchestrated 9 LLM subagents." not in text  # one bullet per project
 
@@ -447,7 +447,7 @@ def test_adapt_wires_ai_projects_into_the_render(monkeypatch, tmp_path):
         supplemental_path=sup_path, adapted=adapted,
     )
     assert "Selected AI Projects" in out
-    assert "Suno Pipeline" in out
+    assert "Tidepool Pipeline" in out
 
 
 # ---------------------------------------------------------------------------
@@ -624,7 +624,7 @@ def test_first_word_of_a_sentence_is_never_flagged():
 @pytest.mark.parametrize(
     "summary",
     [
-        "Strong implementer. Shipped Suno Pipeline work with Wwise, Unity and Whisper.",
+        "Strong implementer. Shipped Tidepool Pipeline work with Wwise, Unity and Whisper.",
         "Implementer, and I love Wwise.",
         "Implementer building Wwise-driven Python tools.",
         "Implementer from the Buenos Aires’s scene.",
@@ -863,8 +863,8 @@ def test_adapt_warns_when_a_selected_ai_project_has_no_bullet_choice(monkeypatch
         adapted=adapted, dry_run=False,
     )
     log = next((tmp_path / "outputs").rglob("*.warnings.log")).read_text(encoding="utf-8")
-    assert "No bullet chosen for AI project 'Suno Pipeline'" in log
-    assert "Genghis Khan" not in log
+    assert "No bullet chosen for AI project 'Tidepool Pipeline'" in log
+    assert "Northwind Atlas" not in log
     # Miguel F3: one wording, shared with the diff_log the harness sees.
     from src.cv_adapter import missing_bullet_notes
     from src.schema import SupplementalExperience
@@ -911,7 +911,7 @@ def test_docx_ai_projects_precede_credits_and_keep_headers_with_bullets(tmp_path
     paras = Document(str(out)).paragraphs
     texts = [p.text for p in paras]
     assert texts.index("SELECTED AI PROJECTS") < texts.index("SELECTED CREDITS")
-    header = next(p for p in paras if p.text.startswith("Suno Pipeline"))
+    header = next(p for p in paras if p.text.startswith("Tidepool Pipeline"))
     assert header.paragraph_format.keep_with_next is True
 
 

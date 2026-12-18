@@ -5,7 +5,7 @@
 .DESCRIPTION
   - Appends a timestamped log (stdout and stderr) to <RepoPath>\state\job_hunt\micro1-fetch.log and keeps
     its last 500 lines.
-  - Skips, with a logged line and exit code 3, if the checkout is not on the `develop` branch (the command
+  - Skips, with a logged line and exit code 3, if the checkout is not on the `main` branch (the command
     may not exist there, or the code may be unreviewed work in progress).
   - Runs `<Python> -m src.cli hunt fetch-micro1` from the repo and exits with its code.
 
@@ -44,8 +44,8 @@ function Limit-Log {
 $code = 0
 try {
     $branch = ((& git -C $RepoPath branch --show-current 2>&1) | Out-String).Trim()
-    if ($branch -ne "develop") {
-        Write-Log "skipped: $RepoPath is on branch '$branch', not 'develop'"
+    if ($branch -ne "main") {
+        Write-Log "skipped: $RepoPath is on branch '$branch', not 'main'"
         $code = 3
     }
     else {

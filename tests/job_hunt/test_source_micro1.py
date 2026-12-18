@@ -23,14 +23,14 @@ def test_maps_the_recorded_response_fields():
                           _key(2): Response(200, '{"total": 3, "data": []}')})
     first, second, third = fetch_micro1(CFG, fetch)
     assert (first.title, first.company, first.source, first.track_hint) == (
-        "Paid Photo Contributor Opportunity (Cousins)", "micro1", "micro1", "")
+        "Paid Photo Contributor (Example Task)", "micro1", "micro1", "")
     assert first.url == normalize_url(
-        "https://jobs.micro1.ai/post/fc5ff2a7-42c3-47dc-b313-122ff814d9ee?utm_source=micro1&utm_medium=job_portal")
+        "https://jobs.micro1.ai/post/00000000-0000-4000-8000-000000000001?utm_source=micro1&utm_medium=job_portal")
     assert "utm_" not in first.url
     assert first.posted_at == datetime(2026, 11, 7, 3, 25, 58, tzinfo=timezone.utc)
     assert first.location == "Not Specified"
-    assert second.title == "PhD Scientist – STEM Expert"
-    assert third.title == "Computational Bioscience Expert (Python)"
+    assert second.title == "Research Scientist – Example Expert"
+    assert third.title == "Computational Example Expert (Python)"
 
 
 def test_a_skills_list_becomes_a_skills_line_and_the_pay_a_second_line():
@@ -38,8 +38,8 @@ def test_a_skills_list_becomes_a_skills_line_and_the_pay_a_second_line():
                           _key(2): Response(200, '{"total": 3, "data": []}')})
     first, _, third = fetch_micro1(CFG, fetch)
     assert first.description == ("Skills: Selfies, Video Recordings, Attention to Detail, Follow Instructions\n"
-                                 "Pay: $139–140/hour")
-    assert third.description == "Skills: Python, Biology, Medicine, Materials, Neuroscience\nPay: $60–120/hour"
+                                 "Pay: $101–102/hour")
+    assert third.description == "Skills: Python, Biology, Medicine, Materials, Neuroscience\nPay: $55–110/hour"
     assert first.raw_html == ""
 
 
@@ -140,8 +140,8 @@ def test_file_mode_reads_and_maps_exactly_like_the_http_path(tmp_path):
     _write_file(path, "2026-11-08T06:00:00+00:00")
     postings, notices = read_micro1_file(CFG, path, FILE_NOW)
     assert [p.title for p in postings] == [
-        "Paid Photo Contributor Opportunity (Cousins)", "PhD Scientist – STEM Expert",
-        "Computational Bioscience Expert (Python)"]
+        "Paid Photo Contributor (Example Task)", "Research Scientist – Example Expert",
+        "Computational Example Expert (Python)"]
     assert postings[0].description.startswith("Skills: Selfies") and postings[0].source == "micro1"
     assert notices == []
 

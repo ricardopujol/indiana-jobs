@@ -953,24 +953,24 @@ def test_skill_view_trusts_the_hidden_set_it_is_given():
 def test_titles_match_exactly_not_by_prefix_contains_or_case():
     # Dexter R2-1: a looser match could pick the wrong project from a near title.
     supp = SupplementalExperience.model_validate({"ai_projects": [
-        {"title": "Cash-Flow App with AI Receipt Reading", "bullets": ["a"]},
-        {"title": "Agent Creator", "bullets": ["b"]},
-        {"title": "Agent Creator v2", "bullets": ["c"]},
+        {"title": "Pantry Tracker with AI Label Reading", "bullets": ["a"]},
+        {"title": "Promptsmith", "bullets": ["b"]},
+        {"title": "Promptsmith v2", "bullets": ["c"]},
     ]})
 
     def resolve(*titles):
         adapted = _adapted(project_picks=[{"title": t, "bullets": [0]} for t in titles])
         return automation_mode.resolve_picks(adapted, supp.ai_projects), adapted.selected_ai_projects_in_order
 
-    errors, _ = resolve("Cash-Flow App")  # a prefix of a real title
+    errors, _ = resolve("Pantry Tracker")  # a prefix of a real title
     assert errors and "matches no project" in errors[0]
-    errors, _ = resolve("Receipt Reading")  # contained in a real title
+    errors, _ = resolve("Label Reading")  # contained in a real title
     assert errors and "matches no project" in errors[0]
-    errors, _ = resolve("cash-flow app with ai receipt reading")  # right words, wrong case
+    errors, _ = resolve("pantry tracker with ai label reading")  # right words, wrong case
     assert errors and "matches no project" in errors[0]
-    errors, _ = resolve("Agent Creator ")  # trailing space
+    errors, _ = resolve("Promptsmith ")  # trailing space
     assert errors and "matches no project" in errors[0]
-    errors, picked = resolve("Agent Creator")  # a prefix of another title still maps to its own entry
+    errors, picked = resolve("Promptsmith")  # a prefix of another title still maps to its own entry
     assert errors == [] and picked == [1]
-    errors, picked = resolve("Agent Creator v2", "Agent Creator")
+    errors, picked = resolve("Promptsmith v2", "Promptsmith")
     assert errors == [] and picked == [2, 1]

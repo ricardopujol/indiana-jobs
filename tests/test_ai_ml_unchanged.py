@@ -38,10 +38,10 @@ POLICY = ContentPolicy.model_validate({
     },
 })
 SUPPLEMENTAL = SupplementalExperience.model_validate({"ai_projects": [
-    {"title": "Suno Pipeline", "year": 2026, "bullets": ["Orchestrated 9 LLM subagents.", "Built gates."], "tags": ["llm"]},
-    {"title": "Genghis Khan", "bullets": ["Hybrid retrieval with RRF."], "tags": ["rag"]},
-    {"title": "Agent Creator", "bullets": ["Built a hub.", "Designed an eval."], "tags": ["agents"]},
-    {"title": "Resume Adapter", "bullets": ["Built a CLI.", "Designed a validator."], "tags": ["llm"]},
+    {"title": "Tidepool Pipeline", "year": 2026, "bullets": ["Orchestrated 9 LLM subagents.", "Built gates."], "tags": ["llm"]},
+    {"title": "Northwind Atlas", "bullets": ["Hybrid retrieval with RRF."], "tags": ["rag"]},
+    {"title": "Promptsmith", "bullets": ["Built a hub.", "Designed an eval."], "tags": ["agents"]},
+    {"title": "Ledger Lens", "bullets": ["Built a CLI.", "Designed a validator."], "tags": ["llm"]},
 ]})
 JD_TEXT = "Audio ML role. Python, Wwise."
 

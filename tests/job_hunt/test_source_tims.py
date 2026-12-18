@@ -21,7 +21,7 @@ def _csv(*body_lines):
 
 
 def test_skips_preamble_and_keeps_audio_rows_only():
-    assert [j.company for j in _rows()] == ["SOFTGAMES", "Crater Studios", "Old Audio Co"]
+    assert [j.company for j in _rows()] == ["BRIGHTLOOP", "Moonkettle Studios", "Old Audio Co"]
 
 
 def test_region_becomes_a_remote_location_and_the_track_is_tagged():

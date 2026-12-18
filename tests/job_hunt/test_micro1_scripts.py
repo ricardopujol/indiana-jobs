@@ -35,7 +35,7 @@ def test_registration_checks_the_repo_and_the_python_before_registering():
 def test_the_wrapper_logs_skips_off_develop_runs_the_command_and_exits_with_its_code():
     assert r"state\job_hunt" in RUNNER and "micro1-fetch.log" in RUNNER
     assert "$KeepLines = 500" in RUNNER and "Select-Object -Last $KeepLines" in RUNNER
-    assert "branch --show-current" in RUNNER and '-ne "develop"' in RUNNER
+    assert "branch --show-current" in RUNNER and '-ne "main"' in RUNNER
     assert "-m src.cli hunt fetch-micro1" in RUNNER and "2>&1" in RUNNER
     assert "$code = $LASTEXITCODE" in RUNNER and RUNNER.rstrip().endswith("exit $code")
 
@@ -80,6 +80,6 @@ def test_the_wrapper_runs_under_windows_powershell_and_logs_a_skip_off_develop(t
         args += ["-RepoPath", str(repo)]
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     result = subprocess.run(args, capture_output=True, text=True, timeout=60, env=env)
-    assert result.returncode == 3, result.stdout + result.stderr  # the temp folder isn't a checkout on develop
+    assert result.returncode == 3, result.stdout + result.stderr  # the temp folder isn't a checkout on main
     log = (repo / "state" / "job_hunt" / "micro1-fetch.log").read_text(encoding="utf-8-sig")
     assert "skipped:" in log and str(repo).lower() in log.lower()

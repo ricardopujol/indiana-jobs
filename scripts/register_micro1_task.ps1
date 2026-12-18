@@ -7,7 +7,7 @@
   writes the vault file "Job Hunt/_sources/micro1.json". Obsidian Git then carries it to the VPS.
 
   The task runs, hidden, `scripts\run_micro1_fetch.ps1` from the repo, which logs to
-  state\job_hunt\micro1-fetch.log and skips when the checkout isn't on `develop`. It runs as the
+  state\job_hunt\micro1-fetch.log and skips when the checkout isn't on `main`. It runs as the
   current user while logged on; it starts on battery, waits for the network, retries 3 times
   10 minutes apart, and StartWhenAvailable runs it at the next opportunity if the PC was off at 14:00.
 
@@ -43,7 +43,7 @@ if (-not (Test-Path -LiteralPath $RepoPath -PathType Container)) {
 }
 $runner = Join-Path $RepoPath "scripts\run_micro1_fetch.ps1"
 if (-not (Test-Path -LiteralPath $runner -PathType Leaf)) {
-    throw "Missing $runner. Is the checkout on develop with this change merged?"
+    throw "Missing $runner. Is the checkout on main with this change merged?"
 }
 
 if (-not $Python) {

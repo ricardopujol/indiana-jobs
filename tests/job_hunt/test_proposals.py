@@ -23,7 +23,7 @@ UPWORK = "https://www.upwork.com/freelance-jobs/apply/Game-Sound-Designer_~01abc
 PORTFOLIO = "https://jamie-rivera.example.com/"
 LINKEDIN = "https://www.linkedin.com/in/jamie-rivera-fake/"
 DISCORD = "https://discord.com/users/jamie_rivera_fake"
-CREDIT = "https://studio.example.com/work/blendy"
+CREDIT = "https://studio.example.com/work/gumdrop-panic"
 # The owner's own pages (hunt.yaml allowed_links in real use).
 MUSIC_URL = "https://jamie-rivera.example.com/music"
 TOOLS_URL = "https://jamie-rivera.example.com/tools"
@@ -51,7 +51,7 @@ def _cv_files(tmp_path, *, master=True, supplemental=True):
             "references": "on request"}), encoding="utf-8")
     if supplemental:
         s.write_text(json.dumps({
-            "credits": [{"title": "Blendy!", "link": CREDIT, "summary": "A game."}, {"title": "No link", "link": ""}],
+            "credits": [{"title": "Gumdrop Panic!", "link": CREDIT, "summary": "A game."}, {"title": "No link", "link": ""}],
             "ai_projects": [{"title": "Harbor", "summary": "Agents."},
                             {"title": "jamie-rivera.example.com", "link": "https://jamie-rivera.example.com"}]}), encoding="utf-8")
     return m, s
@@ -133,7 +133,7 @@ def test_contact_links_never_reach_the_allowed_list_or_the_cv_facts(tmp_path):
     "https://twitter.com/me", "https://www.instagram.com/me", "https://www.facebook.com/me", "https://join.skype.com/x"])
 def test_a_contact_or_social_link_in_the_supplemental_data_is_left_out_too(tmp_path, host_link):
     m, s = _cv_files(tmp_path)
-    s.write_text(json.dumps({"credits": [{"title": "Social", "link": host_link}, {"title": "Blendy!", "link": CREDIT}]}),
+    s.write_text(json.dumps({"credits": [{"title": "Social", "link": host_link}, {"title": "Gumdrop Panic!", "link": CREDIT}]}),
                  encoding="utf-8")
     assert host_link not in [link.url for link in build_allowed_links(m, s, SITE)]
     assert CREDIT in [link.url for link in build_allowed_links(m, s, SITE)]
@@ -157,7 +157,7 @@ def test_a_missing_or_broken_data_file_leaves_the_fixed_pages(tmp_path):
 def test_cv_facts_drop_the_references_and_keep_the_credits(tmp_path):
     m, s = _cv_files(tmp_path)
     facts = load_cv_facts(m, s)
-    assert "Pixelpond Studios" in facts and "Blendy!" in facts and "on request" not in facts
+    assert "Pixelpond Studios" in facts and "Gumdrop Panic!" in facts and "on request" not in facts
     with pytest.raises(OSError):
         load_cv_facts(tmp_path / "missing.json", s)
 

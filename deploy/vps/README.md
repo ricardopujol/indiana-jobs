@@ -19,7 +19,7 @@ then skips quietly; `run` waits up to an hour and fails if still locked.
 
 | What | Where |
 |------|-------|
-| Code clone (this repo, branch `develop`) | `/opt/job-hunt/cv-pipeline` |
+| Code clone (this repo, branch `main`) | `/opt/job-hunt/cv-pipeline` |
 | Vault clone (`<your-vault-repo>`) | `/var/lib/job-hunt/vault` (mounted at `/vault`) |
 | State (`state/job_hunt/hunt.db`) | `/var/lib/job-hunt/state` (mounted at `/app/state`) |
 | Secrets | `/etc/job-hunt/job-hunt.env` (root, mode 600) |
@@ -62,7 +62,7 @@ copy is still the old one, which would pull (deleting the files git stops tracki
 them. Run it from upstream, once:
 
 ```bash
-git -C /opt/job-hunt/cv-pipeline fetch && git -C /opt/job-hunt/cv-pipeline show origin/develop:deploy/vps/deploy.sh | bash
+git -C /opt/job-hunt/cv-pipeline fetch && git -C /opt/job-hunt/cv-pipeline show origin/main:deploy/vps/deploy.sh | bash
 ```
 
 Before the pull it saves any listed file git still tracks in the clone that the push didn't bring (not
@@ -121,7 +121,7 @@ Get-Content state/job_hunt/micro1-fetch.log -Tail 20
 ```
 
 - The task runs `scripts/run_micro1_fetch.ps1` hidden in the checkout the registration script sits in
-  (`-RepoPath` picks another), which **must be on `develop`**; on any other branch the run is
+  (`-RepoPath` picks another), which **must be on `main`**; on any other branch the run is
   skipped and the log says so.
 - Registration refuses a missing repo, the Microsoft Store python stub, and a python that can't import
   `src.job_hunt.cli` from the repo (pass `-Python <path>` to pick another). Re-running replaces the task.

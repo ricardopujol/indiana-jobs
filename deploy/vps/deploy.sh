@@ -11,7 +11,7 @@
 # still tracks here and $PRIVATE lacks is saved into $PRIVATE first. Not hunt.yaml: the tracked one is the old
 # shared file (generic prompts, no allowed links, no home area), so without a pushed one the deploy stops.
 # The clone's own deploy.sh is still the old one then (it only pulls and builds), so run the new one from upstream:
-#   git -C /opt/job-hunt/cv-pipeline fetch && git -C /opt/job-hunt/cv-pipeline show origin/develop:deploy/vps/deploy.sh | bash
+#   git -C /opt/job-hunt/cv-pipeline fetch && git -C /opt/job-hunt/cv-pipeline show origin/main:deploy/vps/deploy.sh | bash
 # The list is read from upstream too, so this works before the clone has it.
 #
 # Nothing is built unless every listed entry and every file hunt.yaml points at (prompt_file, brief_file,
